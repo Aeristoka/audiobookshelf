@@ -55,6 +55,21 @@ FROM node:24-alpine
 ARG NUSQLITE3_DIR
 ARG NUSQLITE3_PATH
 
+# Pick up Alpine security fixes released since the base image was built.
+RUN apk upgrade --no-cache
+
+# The server only needs the node binary. Remove the bundled package managers,
+# whose own dependencies carry known CVEs.
+RUN rm -rf \
+  /usr/local/lib/node_modules/npm \
+  /usr/local/lib/node_modules/corepack \
+  /usr/local/bin/npm \
+  /usr/local/bin/npx \
+  /usr/local/bin/corepack \
+  /usr/local/bin/yarn \
+  /usr/local/bin/yarnpkg \
+  /opt/yarn-*
+
 # Install only runtime dependencies
 RUN apk add --no-cache --update \
   tzdata \
