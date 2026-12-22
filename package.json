@@ -44,7 +44,7 @@
     "node": ">=24"
   },
   "dependencies": {
-    "axios": "^0.27.2",
+    "axios": "^0.36.0",
     "cookie-parser": "^1.4.6",
     "express": "^4.17.1",
     "express-rate-limit": "^7.5.1",
@@ -53,7 +53,7 @@
     "htmlparser2": "^8.0.1",
     "lru-cache": "^10.0.3",
     "node-unrar-js": "^2.0.2",
-    "nodemailer": "^6.9.13",
+    "nodemailer": "^10.1.4",
     "openid-client": "^5.6.1",
     "p-throttle": "^4.1.1",
     "passport": "^0.6.0",
@@ -61,7 +61,7 @@
     "semver": "^7.6.3",
     "sequelize": "^6.35.2",
     "socket.io": "^4.5.4",
-    "sqlite3": "^5.1.7",
+    "sqlite3": "^6.0.1",
     "ssrf-req-filter": "^1.1.0",
     "xml2js": "^0.5.0"
   },
@@ -76,6 +76,10 @@
     "typescript": "^5.7.3"
   },
   "allowScripts": {
-    "sqlite3@5.1.7": true
+    "sqlite3@6.0.1": true
+  },
+  "overrides": {
+    "tar": "^8.0.2",
+    "sax": "^1.4.1"
   }
 }
